@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | Threadline</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="img/logo.png" class="logo" alt="Threadline home"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="active" href="account.html">Account</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="fas fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fas fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="page-header" class="about-header">
+        <h2>Your account</h2>
+        <p>Sign in to save your cart and see your demo orders.</p>
+    </section>
+
+    <main class="store-page">
+        <p id="account-name" class="store-message" aria-live="polite">Checking account...</p>
+        <p id="account-message" class="store-message" aria-live="polite"></p>
+        <div id="account-forms" class="account-columns">
+            <form id="login-form" class="store-form">
+                <h3>Sign in</h3>
+                <label>Email<input name="email" type="email" autocomplete="email" required></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                <button class="normal" type="submit">Sign in</button>
+            </form>
+            <form id="register-form" class="store-form">
+                <h3>Create an account</h3>
+                <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+                <label>Email<input name="email" type="email" autocomplete="email" required></label>
+                <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <button class="normal" type="submit">Create account</button>
+            </form>
+        </div>
+        <div id="signed-in-tools" hidden>
+            <button id="logout-button" class="normal" type="button">Sign out</button>
+            <a id="admin-dashboard-link" class="normal-link" href="admin.html" hidden>Open admin dashboard</a>
+        </div>
+        <section id="order-history" hidden>
+            <h2>Your orders</h2>
+            <div id="orders-list"></div>
+        </section>
+    </main>
+
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

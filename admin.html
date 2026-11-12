@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store admin | Threadline</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="img/logo.png" class="logo" alt="Threadline home"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="fas fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fas fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="page-header" class="about-header">
+        <h2>Store admin</h2>
+        <p>Manage the products shown in your shop.</p>
+    </section>
+
+    <main class="store-page">
+        <p id="admin-message" class="store-message" aria-live="polite">Loading admin tools...</p>
+        <form id="product-form" class="store-form">
+            <h3>Product details</h3>
+            <label>Name<input name="name" maxlength="100" required></label>
+            <label>Brand<input name="brand" maxlength="60" required></label>
+            <label>Category<input name="category" maxlength="40" required></label>
+            <label>Description<textarea name="description" maxlength="1000" required></textarea></label>
+            <label>Image path<input name="image" placeholder="img/products/f1.jpg" required></label>
+            <label>Price (USD)<input name="price" type="number" min="0" step="0.01" required></label>
+            <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
+            <div class="form-actions">
+                <button id="save-product" class="normal" type="submit">Add product</button>
+                <button id="cancel-edit" class="normal secondary-button" type="button">Cancel edit</button>
+            </div>
+        </form>
+        <h2>Products</h2>
+        <div id="admin-products" class="admin-product-list"></div>
+    </main>
+
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
