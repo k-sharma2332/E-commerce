@@ -28,11 +28,15 @@
 
     <section id="page-header" class="about-header">
         <h2>Store admin</h2>
-        <p>Manage the products shown in your shop.</p>
+        <p>Manage products, inventory, and customer orders.</p>
     </section>
 
     <main class="store-page">
-        <p id="admin-message" class="store-message" aria-live="polite">Loading admin tools...</p>
+        <p id="admin-message" class="store-message" aria-live="polite">Loading admin dashboard...</p>
+        <section aria-labelledby="admin-orders-heading">
+            <h2 id="admin-orders-heading">Orders</h2>
+            <div id="admin-orders" class="admin-order-list" aria-live="polite"></div>
+        </section>
         <form id="product-form" class="store-form">
             <h3>Product details</h3>
             <label>Name<input name="name" maxlength="100" required></label>

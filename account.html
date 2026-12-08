@@ -34,25 +34,46 @@
         <p>Sign in to save your cart and see your demo orders.</p>
     </section>
 
-    <main class="store-page">
-        <p id="account-name" class="store-message" aria-live="polite">Checking account...</p>
-        <p id="account-message" class="store-message" aria-live="polite"></p>
+    <main class="store-page account-page">
+        <p id="account-name" class="account-status" role="status" aria-live="polite">Checking account...</p>
+        <p id="account-message" class="account-message" role="status" aria-live="polite"></p>
         <div id="account-forms" class="account-columns">
-            <form id="login-form" class="store-form">
-                <h3>Sign in</h3>
-                <label>Email<input name="email" type="email" autocomplete="email" required></label>
-                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-                <button class="normal" type="submit">Sign in</button>
+            <form id="login-form" class="store-form account-card">
+                <div class="account-card-heading">
+                    <span class="account-icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+                    <div>
+                        <p class="account-eyebrow">Welcome back</p>
+                        <h3>Sign in</h3>
+                    </div>
+                </div>
+                <p class="account-copy">Sign in to pick up where you left off and keep your orders close.</p>
+                <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+                <button class="normal account-submit" type="submit">
+                    <span>Sign in</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+                <p class="account-footnote"><i class="fas fa-lock" aria-hidden="true"></i> Your account details stay private.</p>
             </form>
-            <form id="register-form" class="store-form">
-                <h3>Create an account</h3>
-                <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
-                <label>Email<input name="email" type="email" autocomplete="email" required></label>
-                <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
-                <button class="normal" type="submit">Create account</button>
+            <form id="register-form" class="store-form account-card">
+                <div class="account-card-heading">
+                    <span class="account-icon account-icon-new" aria-hidden="true"><i class="fas fa-user-plus"></i></span>
+                    <div>
+                        <p class="account-eyebrow">New to Threadline?</p>
+                        <h3>Create an account</h3>
+                    </div>
+                </div>
+                <p class="account-copy">Create your account to save your cart and follow every order.</p>
+                <label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="How should we address you?" required></label>
+                <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+                <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" placeholder="At least 8 characters" required></label>
+                <p id="password-hint" class="account-field-hint">Use at least 8 characters.</p>
+                <button class="normal account-submit" type="submit">
+                    <span>Create account</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+                <p class="account-footnote"><i class="fas fa-lock" aria-hidden="true"></i> Your password is stored securely.</p>
             </form>
         </div>
-        <div id="signed-in-tools" hidden>
+        <div id="signed-in-tools" class="account-tools" hidden>
             <button id="logout-button" class="normal" type="button">Sign out</button>
             <a id="admin-dashboard-link" class="normal-link" href="admin.html" hidden>Open admin dashboard</a>
         </div>

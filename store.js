@@ -414,7 +414,9 @@ async function initAdminPage() {
 
     const message = document.getElementById('admin-message');
     const list = document.getElementById('admin-products');
+    const orderList = document.getElementById('admin-orders');
     const fields = ['name', 'brand', 'category', 'description', 'image', 'price', 'stock'];
+    const orderStatuses = ['placed', 'processing', 'shipped', 'delivered'];
     let editingSlug = null;
 
     async function loadProducts() {
@@ -452,6 +454,64 @@ async function initAdminPage() {
         });
     }
 
+    async function loadOrders() {
+        const orders = await api('/api/admin/orders');
+        orderList.replaceChildren();
+        if (orders.length === 0) {
+            orderList.textContent = 'No orders yet.';
+            return;
+        }
+
+        orders.forEach((order) => {
+            const row = document.createElement('article');
+            row.className = 'admin-order';
+            const details = document.createElement('div');
+            const title = document.createElement('h3');
+            title.textContent = `Order #${order.id}`;
+            const customer = document.createElement('p');
+            customer.textContent = `${order.customer_name} (${order.customer_email})`;
+            const date = document.createElement('p');
+            date.textContent = `Placed ${new Date(`${order.created_at}Z`).toLocaleString()}`;
+            const items = document.createElement('p');
+            items.textContent = order.items.map((item) => `${item.product_name} x ${item.quantity}`).join(', ');
+            const total = document.createElement('strong');
+            total.textContent = `Total: ${money(order.total)}`;
+            details.append(title, customer, date, items, total);
+
+            const statusControl = document.createElement('label');
+            statusControl.className = 'admin-order-status';
+            statusControl.append(document.createTextNode('Status'));
+            const status = document.createElement('select');
+            status.setAttribute('aria-label', `Update status for order ${order.id}`);
+            orderStatuses.forEach((value) => {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value.charAt(0).toUpperCase() + value.slice(1);
+                status.append(option);
+            });
+            status.value = order.status;
+            status.addEventListener('change', async () => {
+                const previousStatus = order.status;
+                status.disabled = true;
+                try {
+                    await api(`/api/admin/orders/${order.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({ status: status.value })
+                    });
+                    message.textContent = `Order #${order.id} updated to ${status.value}.`;
+                    await loadOrders();
+                } catch (error) {
+                    message.textContent = error.message;
+                    status.value = previousStatus;
+                    status.disabled = false;
+                }
+            });
+            statusControl.append(status);
+            row.append(details, statusControl);
+            orderList.append(row);
+        });
+    }
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const values = Object.fromEntries(new FormData(form));
@@ -478,7 +538,7 @@ async function initAdminPage() {
     });
 
     try {
-        await loadProducts();
+        await Promise.all([loadProducts(), loadOrders()]);
     } catch (error) {
         message.textContent = `${error.message} Register an account, then promote it with the make-admin command in the README.`;
     }

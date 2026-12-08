@@ -6,6 +6,7 @@ const db = require('./db');
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 const sessionLifetime = 7 * 24 * 60 * 60 * 1000;
+const orderStatuses = ['placed', 'processing', 'shipped', 'delivered'];
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '20kb' }));
@@ -374,6 +375,44 @@ app.get('/api/orders', requireUser, (req, res) => {
         `).all(order.id).map((item) => ({ ...item, price: money(item.price_cents) }))
     }));
     res.json(orders);
+});
+
+app.get('/api/admin/orders', requireAdmin, (req, res) => {
+    const orders = db.prepare(`
+        SELECT orders.id, orders.subtotal_cents, orders.discount_cents, orders.total_cents,
+            orders.status, orders.created_at, users.name AS customer_name, users.email AS customer_email
+        FROM orders JOIN users ON users.id = orders.user_id
+        ORDER BY orders.id DESC
+    `).all().map((order) => ({
+        ...order,
+        subtotal: money(order.subtotal_cents),
+        discount: money(order.discount_cents),
+        total: money(order.total_cents),
+        items: db.prepare(`
+            SELECT product_name, price_cents, quantity
+            FROM order_items WHERE order_id = ? ORDER BY id
+        `).all(order.id).map((item) => ({ ...item, price: money(item.price_cents) }))
+    }));
+    res.json(orders);
+});
+
+app.put('/api/admin/orders/:id', requireAdmin, (req, res, next) => {
+    try {
+        const orderId = Number(req.params.id);
+        if (!Number.isSafeInteger(orderId) || orderId < 1) {
+            throw createError(400, 'Order ID must be a positive integer.');
+        }
+        const status = req.body && req.body.status;
+        if (typeof status !== 'string' || !orderStatuses.includes(status)) {
+            throw createError(400, 'Choose a valid order status.');
+        }
+
+        const result = db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(status, orderId);
+        if (result.changes === 0) throw createError(404, 'Order not found.');
+        res.json({ id: orderId, status });
+    } catch (error) {
+        next(error);
+    }
 });
 
 app.get('/api/admin/products', requireAdmin, (req, res) => {

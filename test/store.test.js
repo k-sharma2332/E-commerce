@@ -48,6 +48,8 @@ test('customers can register, shop, place an order, and manage account access', 
 
     const customerAdminAccess = await request('/api/admin/products', { headers: { Cookie: cookie } });
     assert.equal(customerAdminAccess.response.status, 403);
+    const customerOrderAdminAccess = await request('/api/admin/orders', { headers: { Cookie: cookie } });
+    assert.equal(customerOrderAdminAccess.response.status, 403);
 
     const duplicate = await request('/api/auth/register', {
         method: 'POST',
@@ -108,6 +110,30 @@ test('administrators can manage products and invalid image paths are rejected', 
         body: JSON.stringify({ email: 'shopper@example.com', password: 'secure-pass-123' })
     });
     const cookie = login.response.headers.getSetCookie()[0].split(';')[0];
+
+    const orders = await request('/api/admin/orders', { headers: { Cookie: cookie } });
+    assert.equal(orders.response.status, 200);
+    assert.equal(orders.body.length, 1);
+    assert.equal(orders.body[0].customer_email, 'shopper@example.com');
+    assert.equal(orders.body[0].status, 'placed');
+
+    const updateOrder = await request(`/api/admin/orders/${orders.body[0].id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({ status: 'processing' })
+    });
+    assert.equal(updateOrder.response.status, 200);
+    assert.equal(updateOrder.body.status, 'processing');
+
+    const invalidOrderStatus = await request(`/api/admin/orders/${orders.body[0].id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({ status: 'cancelled' })
+    });
+    assert.equal(invalidOrderStatus.response.status, 400);
+
+    const customerOrder = await request('/api/orders', { headers: { Cookie: cookie } });
+    assert.equal(customerOrder.body[0].status, 'processing');
 
     const invalidProduct = await request('/api/admin/products', {
         method: 'POST',
